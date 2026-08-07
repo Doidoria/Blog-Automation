@@ -108,7 +108,6 @@ export const generateBlogPost = (data: BlogData): string => {
     <p>#${restaurantName.replace(/\s/g, "")} #${region.replace(/\s/g, "")}맛집 #${region.replace(/\s/g, "")}데이트 #내돈내산맛집 #솔직후기 #맛집추천</p>
   `;
 
-  // 🔴 신규 추가: [📸 사진 첨부: ...] 텍스트를 실제 <img> 태그로 쏙쏙 치환하는 로직!
   let imageIndex = 0;
   rawHtml = rawHtml.replace(/\[📸 사진 첨부:.*?\]/g, (match) => {
     if (images && images[imageIndex]) {
@@ -116,7 +115,7 @@ export const generateBlogPost = (data: BlogData): string => {
       imageIndex++;
       return imgTag;
     }
-    return match; // 업로드된 이미지가 부족하면 원래 텍스트 가이드를 얌전히 그대로 둡니다.
+    return match;
   });
 
   return rawHtml;
