@@ -118,4 +118,6 @@ export const generateBlogPost = (data: BlogData): string => {
     }
     return match; // 업로드된 이미지가 부족하면 원래 텍스트 가이드를 얌전히 그대로 둡니다.
   });
+
+  return rawHtml;
 };
